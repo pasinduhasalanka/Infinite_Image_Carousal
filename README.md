@@ -1,16 +1,69 @@
-# React + Vite
+# Infinite Image Carousel (React + Vite)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A lightweight React image carousel with autoplay and prev/next controls. Images are pulled from Unsplash and can be resized/compressed via URL params for faster loads.
 
-Currently, two official plugins are available:
+## Features
+- Autoplay (default 3s)
+- Prev/Next navigation
+- Lazy loading + async decoding
+- Alt text for accessibility
+- Simple, minimal CSS
+- Easy to swap image data (src/data.js)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Tech Stack
+- React (Vite)
+- JavaScript, CSS
 
-## React Compiler
+## Getting Started
+Prerequisites: Node.js 18+ and npm.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+# Install dependencies
+npm install
 
-## Expanding the ESLint configuration
+# Start dev server
+npm run dev
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
+```
+
+## Usage
+- Edit images in `src/data.js`:
+  - Each item: `{ id, url, alt }`
+  - Use Unsplash params to optimize: `?auto=format&fit=crop&w=1200&q=60`
+- Main carousel logic: `src/App.jsx`
+  - Autoplay interval set via `setTimeout(..., 3000)` in `useEffect`
+  - Buttons: “Prev” and “Next”
+- Styles: `src/App.css`
+
+## Performance Tips
+- Keep Unsplash URLs compressed and sized:
+  - Example: `...photo-xxxx?auto=format&fit=crop&w=1200&q=60`
+- For best performance, render only the active image and preload neighbors.
+- Set explicit `width`/`height` on `<img>` to reduce layout shifts.
+
+## Accessibility
+- Provide meaningful `alt` text in `src/data.js`.
+- Buttons are keyboard-focusable by default.
+
+## Project Structure
+```
+Image_Caurosal/
+├─ src/
+│  ├─ App.jsx
+│  ├─ App.css
+│  └─ data.js
+├─ index.html
+├─ package.json
+└─ README.md
+```
+
+## Deployment
+Any static host works (Vercel, Netlify, GitHub Pages). Build with `npm run build` and deploy the `dist` folder.
+
+## Acknowledgements
+- Photos via Unsplash
